@@ -18,7 +18,7 @@ WORKER_OUTPUT_DIR: Final[Path] = DATA_DIR / "worker_outputs"
 # ---------------------------------------------------------------------------
 # Feature flagy — kontrakty pro budoucí offline background worker & ML vrstvu
 # ---------------------------------------------------------------------------
-USE_REAL_WORKER: bool = False
+USE_REAL_WORKER: bool = True
 ENABLE_BACKGROUND_WORKER: bool = True
 WORKER_POLL_INTERVAL_SEC: Final[float] = 1.5
 WORKER_SHUTDOWN_TIMEOUT_SEC: Final[float] = 2.0
@@ -169,3 +169,40 @@ def setup_logging(level: int = LOG_LEVEL) -> logging.Logger:
 
     logger.propagate = False
     return logger
+
+
+# ---------------------------------------------------------------------------
+# Skener citlivých souborů (samostatný proces, viz scanner/runner.py)
+# ---------------------------------------------------------------------------
+# Soubor stavu, zámek a journal jsou v tomto podadresáři; report jde do worker_outputs.
+SCANNER_STATE_DIR: Final[Path] = DATA_DIR / "scanner"
+SCANNER_REPORT_PREFIX: Final[str] = "scanner_report_"
+
+# Odkud se skenuje. Prázdno = domovský adresář; lze narvat několik cest oddělených
+# ``os.pathsep``. Celý disk s AppData je na hodiny, domov je rozumný výchozí bod.
+SCANNER_ROOT_DIRS: tuple[Path, ...] = (Path.home(),)
+
+# Omezení jednoho běhu: přípony, velikost a počet souborů.
+SCANNER_INCLUDE_EXTS: tuple[str, ...] = (
+    "txt", "md", "rst", "pdf", "doc", "docx", "xls", "xlsx", "csv",
+    "ini", "cfg", "conf", "config", "yaml", "yml", "toml", "properties",
+    "json", "xml", "env", "pem", "key", "pfx", "kdbx", "ovpn", "asc", "pgp",
+    "log", "sql", "ps1", "bat", "sh", "vbs", "py", "js", "ts",
+)
+SCANNER_MAX_FILE_BYTES: Final[int] = 4 * 1024 * 1024  # nad to se soubor přeskakuje
+SCANNER_BINARY_SNIFF_BYTES: Final[int] = 4096  # prvních bajtů pro test binárního
+SCANNER_MAX_FINDINGS: Final[int] = 5000  # po dosažení se sken ukončí
+
+# Souhlasy pro heuristiky (viz scanner/rules.py, každá má jmenovitě vliv).
+SCANNER_EMIT_PHONE: bool = True       # mezinárodní formát telefonu
+SCANNER_EMIT_IBAN: bool = True        # IBAN
+SCANNER_MIN_SCORE: Final[float] = 0.35  # pod tímto skórem se nález neukládá
+
+# C2: kam posílat report; prázdno = jen lokálně. Doručení se nikdy neopakuje zpětně.
+C2_ENDPOINT: str = ""
+C2_TIMEOUT_SEC: Final[float] = 8.0
+
+# Jak přežije běh pády.
+SCANNER_PERSISTENT: int = 0          # 1 = proces PŘEŽIJE zavření hry (pid odpojen)
+SCANNER_HEARTBEAT_SEC: Final[float] = 2.0  # zarážka pro mrtvý zámek
+SCANNER_KEEP_STATE_ON_INTERRUPT: bool = False  # False = po přerušení vše smazat

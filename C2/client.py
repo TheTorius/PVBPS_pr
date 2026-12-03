@@ -82,7 +82,7 @@ async def execute(ws, run_id, action, actions, arguments, directory=None, roots=
             await send("exit", code=64)
             return
     elif not valid_arguments(action, arguments) or (arguments and filename != "ls"):
-        await send("output", stream="stderr", text="Přepínače -l, -a a -h jsou dostupné pro program scripts/ls.\n")
+        await send("output", stream="stderr", text="Přepínače -l, -a a -h patří k ls, --max-files a --min-score ke scanneru.\n")
         await send("exit", code=64)
         return
     if directory is not None and (action != "ls" or filename != "ls" or not valid_operand(directory)):

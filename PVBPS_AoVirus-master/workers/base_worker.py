@@ -371,6 +371,7 @@ def create_default_manager(use_real_worker: bool | None = None) -> WorkerManager
                 "USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'."
             )
     else:
+        logger.info("USE_REAL_WORKER=False")
         manager.activate("stub")
 
     return manager

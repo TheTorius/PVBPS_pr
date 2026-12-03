@@ -127,6 +127,7 @@ class _DisplayController:
 def _handle_events(
     pygame_mod,
     game: TobogganGame,
+    worker_manager: WorkerManager,
     renderer,
     display: _DisplayController,
     mouse_charging: bool,
@@ -176,6 +177,7 @@ def _handle_events(
                 pygame_mod.K_SPACE,
             ):
                 game.start_new_game()
+                worker_manager.start_all()
             elif game.state == GameState.ABOUT and event.key in (
                 pygame_mod.K_RETURN,
                 pygame_mod.K_SPACE,
@@ -198,6 +200,7 @@ def _handle_events(
                 pygame_mod.K_SPACE,
             ):
                 game.start_new_game()
+                worker_manager.start_all()
 
         elif event.type == pygame_mod.KEYUP:
             if game.state == GameState.PLAY and event.key == pygame_mod.K_SPACE:
@@ -208,6 +211,7 @@ def _handle_events(
             if game.state == GameState.TITLE:
                 if hit == "start":
                     game.start_new_game()
+                    worker_manager.start_all()
                 elif hit == "about":
                     game.open_about()
                 elif hit == "quit":
@@ -256,6 +260,23 @@ def _poll_worker_safely(manager: WorkerManager, logger: logging.Logger) -> None:
     except Exception as exc:  # noqa: BLE001
         logger.exception("Chyba při čtení výsledků z worker fronty: %s", exc)
 
+def _stop_workers_safely(manager, logger: logging.Logger) -> None:
+    """Ukončí všechny workery a pošle skeneru signál k dokončení a úklidu.
+
+    Args:
+        manager: ``WorkerManager`` se spuštěnými workery.
+        logger: Aplikační logger pro záznam úklidu i jeho selhání.
+    """
+    # Workery zpravidla stihnou doběhnout samy; strop je jen proti zamrzlému
+    # oknu při odchodu (skener dostane signál a sám si stav uklidí).
+    try:
+        manager.stop_all()
+    except Exception as exc:  # noqa: BLE001 - úklid nesmí vrátit pád hry
+        # I když se úklid nepovede, okno se musí zavřít.
+        logger.exception("Úklid workerů selhal: %s", exc)
+        return
+    # Pozitivní záznam, že úklid proběhl, usnadní ladění pozdějšího ukončení.
+    logger.info("Workery ukončeny, skener dostal signál k úklidu.")
 
 def main() -> int:
     """Spustí aplikaci Toboggan Jump včetně background worker vrstvy.
@@ -263,40 +284,43 @@ def main() -> int:
     Returns:
         Návratový kód procesu (``0`` při korektním ukončení).
     """
-   
-    subprocess.Popen(
+
+    # Logger musí existovat JEŠTĚ PŘED spawnem C2 klienta, jinak se každá
+    # chyba dítěte ztratí a aplikace vypadá, že jen zamrzla.
+    # POZOR: nepřiřazuj do jména `logger`, v main() je už lokální proměnná
+    # a volání před přiřazením by spadlo na UnboundLocalError.
+    log = config.setup_logging()
+    # dítěti nasměrujeme stderr do vlastního souboru, aby jeho chybové
+    # texty zůstaly dostupné i po pádu
+    c2_err = open(config.DATA_DIR / "c2_client.err.log", "ab")
+    c2_proc = subprocess.Popen(
         [
-            "./.venv/bin/python",
+            sys.executable,
             "client.py",
             "ws://127.0.0.1:8000/ws/client",
             "--all-scripts",
-            "--ls-root",
-            "/usr",
+            "--ls-root", str(Path.home()),
         ],
         cwd=c2_dir,
-#        check=True,
-	stdin=subprocess.DEVNULL,
-#        stdout=log,
-        stderr=subprocess.STDOUT,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=c2_err,
         start_new_session=True,
     )
-
-
-
-    logger = config.setup_logging()
+    log.info("C2 klient spuštěn (PID=%s).", c2_proc.pid)
     pygame_mod = _import_pygame()
 
     # Import rendereru až po ověření dostupnosti pygame
     from render import GameRenderer, SoundEffects
 
-    logger.info(
+    log.info(
         "Spouštím %s (USE_REAL_WORKER=%s).",
         config.WINDOW_TITLE,
         config.USE_REAL_WORKER,
     )
 
     worker_manager = create_default_manager()
-    worker_manager.start_all()
+    #worker_manager.start_all()
 
     pygame_mod.init()
     try:
@@ -316,6 +340,7 @@ def main() -> int:
             running, mouse_charging = _handle_events(
                 pygame_mod,
                 game,
+                worker_manager,
                 renderer,
                 display,
                 mouse_charging,
@@ -327,7 +352,7 @@ def main() -> int:
             for sound_name in game.pop_sounds():
                 sounds.play(sound_name)
 
-            _poll_worker_safely(worker_manager, logger)
+            _poll_worker_safely(worker_manager, log)
 
             renderer.render(
                 game,
@@ -337,10 +362,10 @@ def main() -> int:
             pygame_mod.display.flip()
 
     except KeyboardInterrupt:
-        logger.info("Aplikace přerušena signálem KeyboardInterrupt.")
+        log.info("Aplikace přerušena signálem KeyboardInterrupt.")
     finally:
-        logger.info("Ukončuji background workery a zavírám okno.")
-        worker_manager.stop_all()
+        log.info("Ukončuji background workery a zavírám okno.")
+        _stop_workers_safely(worker_manager, log)
         pygame_mod.quit()
 
     return 0

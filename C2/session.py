@@ -16,6 +16,32 @@ def valid_action(name):
         for char in name
     )
 
+SCANNER_FLAGS = {"--max-files": int, "--min-score": float}
+SCANNER_MAX_ARGS = 6
+
+
+def valid_scanner_arguments(arguments):
+    """Povolí skeneru jen dvojice přepínač a kladné číslo.
+
+    Args:
+        arguments: Seznam argumentů z dashboardu.
+
+    Returns:
+        ``True``, když jde o sudý počet dvojic ze známých přepínačů s číslem.
+    """
+    if not isinstance(arguments, list) or not arguments or len(arguments) > SCANNER_MAX_ARGS:
+        return False
+    for index in range(0, len(arguments), 2):
+        flag = arguments[index]
+        if flag not in SCANNER_FLAGS or index + 1 >= len(arguments):
+            return False
+        try:
+            value = SCANNER_FLAGS[flag](arguments[index + 1])
+        except ValueError:
+            return False
+        if value < 0:
+            return False
+    return not len(arguments) % 2
 
 def valid_arguments(action, arguments):
     return isinstance(arguments, list) and (
@@ -25,9 +51,8 @@ def valid_arguments(action, arguments):
                 and flag.startswith("-") and all(option in "lah" for option in flag[1:])
                 for flag in arguments
             )
-        )
+        ) or (action == "scanner" and valid_scanner_arguments(arguments))
     )
-
 
 def valid_operand(value):
     return isinstance(value, str) and 0 < len(value) <= 4096 and all(
