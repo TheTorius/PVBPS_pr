@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Dashboard · Správa skriptů</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script defer src="/static/dashboard.js"></script>
+  <script defer src="/static/rewards.js"></script>
+</head>
+<body>
+  <header class="bar"><div class="wrap row">
+    <div class="brand"><span class="mark" aria-hidden="true">›_</span> Správa skriptů</div>
+    <span id="connection" role="status">Připojování…</span>
+  </div></header>
+  <main class="wrap">
+    <h1>Dashboard</h1>
+    <form id="command">
+      <label for="action">Název akce</label>
+      <div class="entry">
+        <div class="input-box"><span aria-hidden="true">›</span><input id="action" placeholder="kontrola nebo ls -la" required autocomplete="off" spellcheck="false" autocapitalize="none"></div>
+        <button id="run" disabled>Spustit <span aria-hidden="true">↗</span></button>
+      </div>
+      <div id="choices" hidden><span>Povolené akce</span><div id="actions"></div></div>
+      <p id="error" role="alert" hidden></p>
+    </form>
+    <section class="terminal" aria-labelledby="output-title">
+      <div class="terminal-head row">
+        <h2 id="output-title">Výstup skriptu</h2>
+        <span id="phase" role="status">Čeká na akci</span>
+      </div>
+      <div id="screen" tabindex="0" role="region" aria-label="Průběžný výstup">
+        <p id="empty">Zde se zobrazí výstup spuštěné akce.</p>
+        <p id="trimmed" hidden>Starší část výstupu byla zkrácena.</p>
+        <pre id="output"></pre>
+      </div>
+    </section>
+    <section id="rewards" aria-labelledby="rewards-title">
+      <h2 id="rewards-title">Odměny ve hře</h2>
+      <p id="reward-status" role="status">Načítání hráčů…</p>
+      <form id="reward-form" hidden>
+        <label for="reward-player">Zaměstnanec</label>
+        <select id="reward-player" required></select>
+        <label for="reward-text">Text odměny</label>
+        <textarea id="reward-text" required maxlength="2000" rows="3"></textarea>
+        <button id="award" disabled>Přidělit odměnu</button>
+        <p id="reward-error" role="alert" hidden></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

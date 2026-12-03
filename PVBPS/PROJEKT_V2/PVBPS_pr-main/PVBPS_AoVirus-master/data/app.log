@@ -1,0 +1,52 @@
+2026-12-03 13:32:49 | INFO    | toboggan | C2 klient spuštěn (PID=25804).
+2026-12-03 13:32:49 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 13:32:49 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 13:32:49 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 13:33:06 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 13:33:06 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.
+2026-12-03 14:25:27 | INFO    | toboggan | C2 klient spuštěn (PID=25148).
+2026-12-03 14:25:27 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 14:25:27 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 14:25:27 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 14:25:43 | INFO    | toboggan | Aplikace přerušena signálem KeyboardInterrupt.
+2026-12-03 14:25:43 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 14:25:43 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.
+2026-12-03 14:25:45 | INFO    | toboggan | C2 klient spuštěn (PID=25187).
+2026-12-03 14:25:45 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 14:25:45 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 14:25:45 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 14:25:49 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 14:25:49 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.
+2026-12-03 14:26:10 | INFO    | toboggan | C2 klient spuštěn (PID=25210).
+2026-12-03 14:26:10 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 14:26:10 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 14:26:10 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 14:26:35 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 14:26:35 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.
+2026-12-03 14:47:00 | INFO    | toboggan | C2 klient spuštěn (PID=25779).
+2026-12-03 14:47:00 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 14:47:00 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 14:47:00 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 14:49:07 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 14:49:07 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.
+2026-12-03 14:54:57 | INFO    | toboggan | C2 klient spuštěn (PID=25979).
+2026-12-03 14:54:57 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 14:54:57 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 14:54:57 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 14:55:09 | INFO    | toboggan | Aplikace přerušena signálem KeyboardInterrupt.
+2026-12-03 14:55:09 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 14:55:09 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.
+2026-12-03 15:19:49 | INFO    | toboggan | C2 klient spuštěn (PID=26609).
+2026-12-03 15:19:49 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 15:19:49 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 15:19:49 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 15:20:41 | INFO    | toboggan | Aplikace přerušena signálem KeyboardInterrupt.
+2026-12-03 15:20:41 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 15:20:41 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.
+2026-12-03 15:23:56 | INFO    | toboggan | C2 klient spuštěn (PID=26700).
+2026-12-03 15:23:56 | INFO    | toboggan | Spouštím Toboggan Jump — Winter Edition (USE_REAL_WORKER=True).
+2026-12-03 15:23:56 | WARNING | toboggan.workers | Požadovaný worker 'real' není registrován (dostupné: stub).
+2026-12-03 15:23:56 | WARNING | toboggan.workers | USE_REAL_WORKER=True, ale žádný reálný worker nebyl registrován pod klíčem 'real'.
+2026-12-03 15:24:00 | INFO    | toboggan | Aplikace přerušena signálem KeyboardInterrupt.
+2026-12-03 15:24:00 | INFO    | toboggan | Ukončuji background workery a zavírám okno.
+2026-12-03 15:24:00 | INFO    | toboggan | Workery ukončeny, skener dostal signál k úklidu.

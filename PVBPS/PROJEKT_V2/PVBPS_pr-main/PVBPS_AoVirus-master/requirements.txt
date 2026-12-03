@@ -1,0 +1,9 @@
+# Aktivní závislosti hry Toboggan Jump
+pygame-ce>=2.5.0
+
+# Připraveno pro budoucí offline background worker a ML vrstvu:
+# scikit-learn>=1.4.0
+# psutil>=5.9.0
+
+# Volitelné: pouze pro sestavení samostatného scanner.exe (build_scanner.bat).
+# pyinstaller>=6.3
